@@ -8,6 +8,7 @@ authors:
   - family-names: Najam
     given-names: Abeera
 license: CC-BY-4.0
+doi: 10.5281/zenodo.24899345
 repository-code: "https://github.com/abeeranajam31/ontolex-urdu-kg"
 abstract: >-
   An OntoLex-lemon lexicon of Urdu emergency-domain vocabulary: 207 lexical

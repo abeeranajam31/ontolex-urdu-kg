@@ -1,5 +1,7 @@
 # Urdu Emergency Speech-to-Knowledge-Graph Pipeline
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899345.svg)](https://doi.org/10.5281/zenodo.24899345)
+
 An open-science pipeline that turns Urdu emergency-domain speech (or pre-transcribed
 text) into a real, valid **OntoLex-lemon** RDF knowledge graph — with genuine
 morphosyntactic term extraction, live interlinking against Wikidata, and a queryable
@@ -12,7 +14,8 @@ SPARQL HTTP endpoint over the result.
 
 ## Dataset: Urdu Emergency-Domain OntoLex-Lemon Lexicon (v1.0.0)
 
-The lexicon this pipeline produces is released as a citable dataset.
+The lexicon this pipeline produces is released as a citable dataset on Zenodo:
+[doi:10.5281/zenodo.24899345](https://doi.org/10.5281/zenodo.24899345).
 
 | | |
 |---|---|
@@ -241,7 +244,8 @@ If you use the lexicon, please cite the dataset (see also [CITATION.cff](CITATIO
   version   = {1.0.0},
   year      = {2026},
   publisher = {Zenodo},
-  url       = {https://github.com/abeeranajam31/ontolex-urdu-kg}
+  doi       = {10.5281/zenodo.24899345},
+  url       = {https://doi.org/10.5281/zenodo.24899345}
 }
 ```
 
