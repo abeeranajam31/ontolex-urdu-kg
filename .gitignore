@@ -6,4 +6,6 @@ __pycache__/
 .DS_Store
 output/*
 !output/urdu_emergency_lexicon.ttl
+!output/urdu_emergency_lexicon.csv
+!output/urdu_emergency_lexicon.jsonl
 stanza_resources/
