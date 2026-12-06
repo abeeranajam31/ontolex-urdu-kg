@@ -10,6 +10,55 @@ SPARQL HTTP endpoint over the result.
 > (60 researcher-constructed utterances) as sample input text, and on the author's
 > fine-tuned Urdu Whisper checkpoint for the speech-to-text stage.
 
+## Dataset: Urdu Emergency-Domain OntoLex-Lemon Lexicon (v1.0.0)
+
+The lexicon this pipeline produces is released as a citable dataset.
+
+| | |
+|---|---|
+| Lexical entries | 207 (121 nouns, 45 verbs, 30 adjectives, 9 adverbs, 2 proper nouns) |
+| Forms | 275 (207 canonical, 68 inflected `otherForm`s) |
+| Senses | 207 |
+| RDF triples | 2,082 |
+| Source | 60 Urdu emergency utterances (`data/sample_utterances.jsonl`), IDs `UEC-001` to `UEC-060` |
+| Vocabularies | OntoLex-lemon core, LexInfo 3.0, Dublin Core Terms |
+| License | Data CC BY 4.0 ([LICENSE-DATA](LICENSE-DATA)); code MIT ([LICENSE](LICENSE)) |
+
+### Files
+
+| File | Contents |
+|---|---|
+| `output/urdu_emergency_lexicon.ttl` | The lexicon in RDF/Turtle |
+| `output/urdu_emergency_lexicon.csv` | One row per entry: lemma, POS, other forms, attesting utterances (UTF-8, `\|`-separated lists) |
+| `output/urdu_emergency_lexicon.jsonl` | Same as the CSV, one JSON object per line |
+| `data/sample_utterances.jsonl` | The 60 source utterances with English glosses and annotations |
+| `docs/wikidata-enrichment/` | Records of the Wikidata lexeme contribution (see below) |
+
+Each `ontolex:LexicalEntry` has a `lexinfo:partOfSpeech`, a canonical `ontolex:Form`
+with `ontolex:writtenRep` in Urdu script (`@ur`), any inflected forms seen in the
+corpus as `ontolex:otherForm`, one `ontolex:LexicalSense`, and one `dct:source` per
+utterance the word is attested in. The release ships without Wikidata
+`ontolex:reference` links (it was built with `--no-interlink`); links to the
+contributed Wikidata lexemes are listed in `docs/wikidata-enrichment/`.
+
+Regenerate the CSV/JSONL from the Turtle file with:
+
+```bash
+python -m scripts.export_tabular --ttl output/urdu_emergency_lexicon.ttl --out-dir output
+```
+
+Example query (all verbs with their inflected forms):
+
+```sparql
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX lexinfo: <http://www.lexinfo.net/ontology/3.0/lexinfo#>
+SELECT ?lemma ?form WHERE {
+  ?e lexinfo:partOfSpeech lexinfo:verb ;
+     ontolex:canonicalForm/ontolex:writtenRep ?lemma ;
+     ontolex:otherForm/ontolex:writtenRep ?form .
+}
+```
+
 ## Pipeline
 
 ```
@@ -58,7 +107,7 @@ Every stage below was run for real during development, not just written and assu
   `ontolex:LexicalEntry` / `Form` / `LexicalSense` triples with `lexinfo:partOfSpeech`
   and `dct:source` provenance. Verified via round-trip serialization (serialize to
   Turtle, re-parse, confirm identical triple count) and full pipeline runs — 60 sample
-  utterances currently yield 207 distinct lexical entries and 1,946 triples.
+  utterances currently yield 207 distinct lexical entries and 2,082 triples.
 - **Wikidata interlinking**: `src/wikidata_interlink.py` makes real, live SPARQL
   queries against `query.wikidata.org` (not a mock or fixture) and links a
   `LexicalSense` to a matched Wikidata item via `ontolex:reference`. A live query for
@@ -178,17 +227,21 @@ If the endpoint returns HTTP 429, wait and retry.
 
 ## License
 
-[MIT](LICENSE)
+- **Data** (lexicon, exports, utterances, Wikidata contribution records): [CC BY 4.0](LICENSE-DATA)
+- **Code**: [MIT](LICENSE)
 
 ## Citation
 
+If you use the lexicon, please cite the dataset (see also [CITATION.cff](CITATION.cff)):
+
 ```bibtex
-@misc{urdu_ontolex_kg_2026,
-  author = {Najam, Abeera},
-  title = {Urdu Emergency Speech-to-Knowledge-Graph Pipeline},
-  year = {2026},
-  howpublished = {Independent research project},
-  url = {https://github.com/abeeranajam31/ontolex-urdu-kg}
+@dataset{najam_2026_urdu_ontolex_lexicon,
+  author    = {Najam, Abeera},
+  title     = {Urdu Emergency-Domain OntoLex-Lemon Lexicon},
+  version   = {1.0.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  url       = {https://github.com/abeeranajam31/ontolex-urdu-kg}
 }
 ```
 

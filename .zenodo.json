@@ -1,0 +1,35 @@
+{
+  "title": "Urdu Emergency-Domain OntoLex-Lemon Lexicon",
+  "upload_type": "dataset",
+  "description": "<p>An OntoLex-lemon lexicon of Urdu emergency-domain vocabulary: 207 lexical entries (121 nouns, 45 verbs, 30 adjectives, 9 adverbs, 2 proper nouns), 275 forms and 207 senses (2,082 RDF triples). Entries were extracted with Stanza Urdu Universal Dependencies lemmatization and POS tagging from a 60-utterance Urdu emergency communication corpus, and every entry carries dct:source provenance back to the utterances it is attested in.</p><p>The release contains the lexicon in RDF/Turtle, flat CSV and JSONL exports (one row per entry), the source utterances, the pipeline code (speech-to-text, term extraction, OntoLex builder, Wikidata interlinking, SPARQL endpoint) and the records of a related Wikidata contribution: 117 new Urdu lexemes (L1732271 to L1732387) and 26 enriched existing lexemes.</p><p>Data: CC BY 4.0. Code: MIT.</p>",
+  "creators": [
+    {
+      "name": "Najam, Abeera"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "urd",
+  "keywords": [
+    "Urdu",
+    "OntoLex-lemon",
+    "linked data",
+    "lexicon",
+    "knowledge graph",
+    "low-resource languages",
+    "emergency communication",
+    "Wikidata lexemes"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/abeeranajam31/ontolex-urdu-kg",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/abeeranajam31/urdu-emergency-corpus",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Abeera Najam
+
+The following files are licensed under CC BY 4.0:
+
+  - output/urdu_emergency_lexicon.ttl   (OntoLex-lemon lexicon, RDF/Turtle)
+  - output/urdu_emergency_lexicon.csv   (tabular export)
+  - output/urdu_emergency_lexicon.jsonl (tabular export)
+  - data/sample_utterances.jsonl        (source utterances)
+  - docs/wikidata-enrichment/*.csv      (Wikidata contribution records)
+
+You are free to share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, provide a link to the
+license, and indicate if changes were made. See CITATION.cff for how to cite.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+All source code in this repository (src/, scripts/, tests/, *.py) is licensed
+separately under the MIT License; see LICENSE.
+
+Lexemes contributed to Wikidata (L1732271 to L1732387 and the enriched
+lexemes listed in docs/wikidata-enrichment/) are, on Wikidata itself, under
+CC0 as required by Wikidata.
